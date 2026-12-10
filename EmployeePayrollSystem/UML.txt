@@ -1,0 +1,35 @@
+EMPLOYEE PAYROLL SYSTEM - SIMPLE UML CLASS STRUCTURE
+
+                 <<interface>>
+                    Payable
+                + calculatePay()
+                       ^
+                       | implements
+              <<abstract>> Employee
+              - id : int
+              - name : String
+              - department : String
+              + getId()
+              + getName()
+              + getDepartment()
+              + getNetPay()
+                       ^
+          -------------|-----------------------
+          |            |           |           |
+ FullTimeEmployee PartTimeEmployee Contractor Manager
+ - monthlySalary  - hourlyRate    - projectFee - basicSalary
+                  - hoursWorked                - bonus
+ + calculatePay() + calculatePay() + calculatePay() + calculatePay()
+
+ PayrollSystem
+ - employees : ArrayList<Employee>
+ + addEmployee()
+ + displayReport()
+
+ Main
+ + main()
+
+Main uses PayrollSystem.
+PayrollSystem stores Employee objects.
+All four employee classes inherit Employee.
+Employee implements Payable.
